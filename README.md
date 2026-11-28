@@ -180,6 +180,11 @@ disagreement between families is reported as a finding rather than resolved sile
 - The test suite includes a gate that fails if any metric fails to fall on its control.
 - Two runs at the same seed produce byte-identical profiles.
 
+## Related
+
+- [pact](https://github.com/Balanov/pact) — a tiny contract for agent-initiated payments: quote, consent, commit, receipt, chained by digests.
+- [attest](https://github.com/Balanov/attest) — offline verifier for PACT trails: one static Go binary, standard library only.
+
 ## Cite this
 
 ```bibtex
