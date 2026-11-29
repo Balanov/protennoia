@@ -1,8 +1,13 @@
-# Protennoia Protocol — v0.1
+# Protennoia Protocol
 
 **An operational, substrate-agnostic measurement protocol for AI cognitive candidacy.**
 Seven metrics, mandatory negative controls, a fail-closed evaluation gate, a reproducible
 reference implementation, and raw machine-readable output.
+
+Two tracks share one metric code: the **reference track** (v0.1) measures a *model* on a
+static item stream; the **agent track** (v0.2) measures an *agentic system* — a model plus
+a harness — on an episode stream. The reference track is unchanged in v0.2.0: its numbers
+are reproduced bit-for-bit by the current tree and remain available at tag `v0.1.3`.
 
 > **This is not a detector of consciousness, and it will never issue a certificate.**
 > The protocol produces a *profile*: a vector of measurements with per-metric uncertainty,
@@ -151,6 +156,46 @@ extension of the protocol.
 
 The first results, on six models from 8B to 27B, are in §6.9 of the accompanying paper.
 
+## The agent track (v0.2)
+
+The field ships systems, not models. Two agents built on the same model can differ by
+more than the models differ from each other, so a report that attributes a system result
+to the model is measuring the wrong object. The agent track measures the **system** —
+model plus harness — on a stream of episodes, and decomposes what it finds.
+
+```bash
+python -m protennoia memory      --out results/agent_memory.json       # T1
+python -m protennoia horizon     --out results/agent_horizon.json      # T2
+python -m protennoia harness     --out results/agent_harness.json      # T3
+python -m protennoia conformance --out results/agent_conformance.json  # T4
+```
+
+Each command prints its gate outcome and exits non-zero if the gate failed. The
+specification, with every binding and its measured value, is in
+[`docs/AGENT_TRACK.md`](docs/AGENT_TRACK.md).
+
+**T1 — memory candidacy.** Memory and composition are separable, so both are reported.
+The subject recalls **0.7857** of the facts it saw and composes **1.0000** of the current
+rule; a store without composition scores 0.0833 on composition, a permuted store scores
+0.0714 on recall, and a policy that exploits the label prior scores 0.1905.
+
+**T2 — horizon robustness.** The subject answers 1.000 at horizons 1–16 and collapses at
+24; the slope against log2(horizon) is **−0.1393**, against +0.0408 for a storeless
+control. The decay belongs to the store, and the gate proves it by comparison rather
+than by an absolute bound.
+
+**T3 — harness candidacy.** Three rungs, each adding exactly one capability: the model
+alone, the model with a store, the model with a store and a retry loop. The store buys
+**+0.619** recall and **+0.000** composition; the retry loop buys **+0.818** of
+adaptation-on-error. The store buys recall, not generalisation — the model was already
+composing perfectly without it.
+
+**T4 — conformance suite.** The suite measures a **third-party harness** through a
+small adapter interface and issues a **conformance profile — never a certificate**. Its
+floor is the best *degenerate* policy measured in the same run (0.2024), so a harness
+that merely learns the label prior cannot look capable. A harness with no model behind
+it falls to the floor on every measured capability.
+
 ## Uncertainty on the discrimination metric
 
 The AUC confidence interval is a **label-stratified** bootstrap: resampling is performed within
@@ -187,8 +232,8 @@ disagreement between families is reported as a finding rather than resolved sile
   author  = {Balanov, Anton N.},
   title   = {Protennoia Protocol: an operational measurement protocol for AI cognitive candidacy},
   year    = {2026},
-  version = {0.1.3},
-  url     = {https://github.com/Balanov/protennoia/releases/tag/v0.1.3},
+  version = {0.2.0},
+  url     = {https://github.com/Balanov/protennoia/releases/tag/v0.2.0},
   url     = {https://github.com/Balanov/protennoia}
 }
 ```
@@ -207,7 +252,8 @@ MIT. See `LICENSE`.
 > controls, and a reproducible implementation.* [journal, preprint, DOI to be assigned].
 
 Archived software: **10.5281/zenodo.24327764** (version 0.1.3, MIT). The preprint PDF and the
-manuscript sources are in `paper/` of this repository.
+manuscript sources are in `paper/` of this repository. The agent track (v0.2.0) is not
+archived yet; cite the versioned release tag until a deposit identifier exists.
 
 ## Protocol specification
 

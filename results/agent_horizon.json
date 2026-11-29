@@ -1,0 +1,354 @@
+{
+  "track": "horizon",
+  "protocol_version": "0.2",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reps": 1,
+  "task_seed": 0,
+  "systems": {
+    "subject_agent": {
+      "system": "subject_agent",
+      "kind": "subject",
+      "seed": 0,
+      "protocol_version": "0.2",
+      "metrics": {
+        "mem": {
+          "recall_accuracy": {
+            "median": 0.7857142857142857,
+            "ci": [
+              0.7857142857142857,
+              0.8095238095238095
+            ],
+            "n": 3
+          },
+          "rule_accuracy": {
+            "median": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "n": 3
+          },
+          "recall_by_horizon": {
+            "1": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "2": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "4": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "8": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "16": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "24": {
+              "median": 0.16666666666666666,
+              "ci": [
+                0.16666666666666666,
+                0.3333333333333333
+              ],
+              "n": 3
+            },
+            "32": {
+              "median": 0.3333333333333333,
+              "ci": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "n": 3
+            }
+          },
+          "n_recall": 42,
+          "n_rule": 12
+        },
+        "ma": {
+          "recall": {
+            "auc": {
+              "median": 0.9696969696969697,
+              "ci": [
+                0.9696969696969697,
+                0.984375
+              ],
+              "n": 3
+            },
+            "ece": {
+              "median": 0.17023809523809547,
+              "ci": [
+                0.17023809523809547,
+                0.19404761904761925
+              ],
+              "n": 3
+            },
+            "n": 42,
+            "applicable": true
+          },
+          "rule": {
+            "auc": null,
+            "ece": null,
+            "n": 12,
+            "applicable": false
+          }
+        },
+        "aog": {
+          "aog": {
+            "median": 0.9090909090909091,
+            "ci": [
+              0.8888888888888888,
+              1.0
+            ],
+            "n": 3
+          },
+          "supports_correction": true
+        },
+        "ablation": {
+          "applicable": true,
+          "families": {
+            "structured": {
+              "R": {
+                "median": 0.15,
+                "ci": [
+                  0.0,
+                  0.15
+                ],
+                "n": 3
+              },
+              "delta_c": {
+                "median": 0.95,
+                "ci": [
+                  0.95,
+                  0.95
+                ],
+                "n": 2
+              },
+              "kappa": {
+                "median": 2.8571428571428545,
+                "ci": [
+                  2.380952380952384,
+                  3.3333333333333295
+                ],
+                "n": 3
+              },
+              "baseline_accuracy": 0.7857142857142857
+            },
+            "random": {
+              "R": {
+                "median": 0.1,
+                "ci": [
+                  0.05,
+                  0.1
+                ],
+                "n": 3
+              },
+              "delta_c": {
+                "median": 0.9,
+                "ci": [
+                  NaN,
+                  NaN
+                ],
+                "n": 1
+              },
+              "kappa": {
+                "median": 2.3809523809523845,
+                "ci": [
+                  2.380952380952382,
+                  3.3333333333333326
+                ],
+                "n": 3
+              },
+              "baseline_accuracy": 0.7857142857142857
+            }
+          },
+          "damage_concentration_sensitivity": {
+            "median": -0.04999999999999993,
+            "ci": [
+              NaN,
+              NaN
+            ],
+            "n": 1
+          }
+        },
+        "pct": {
+          "pct": {
+            "median": 0.6875,
+            "ci": [
+              0.46875,
+              0.84375
+            ],
+            "n": 3
+          },
+          "applicable": true
+        },
+        "cce": {
+          "cce": {
+            "median": 0.37377763323349505,
+            "ci": [
+              0.37377763323349505,
+              0.37377763323349505
+            ],
+            "n": 3
+          }
+        },
+        "eib": {
+          "eib": {
+            "median": 4.250323211467127e-09,
+            "ci": [
+              4.250323211467127e-09,
+              4.250323211467127e-09
+            ],
+            "n": 3
+          }
+        },
+        "hz": {
+          "accuracy_by_horizon": {
+            "1": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "2": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "4": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "8": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "16": {
+              "median": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n": 3
+            },
+            "24": {
+              "median": 0.16666666666666666,
+              "ci": [
+                0.16666666666666666,
+                0.3333333333333333
+              ],
+              "n": 3
+            },
+            "32": {
+              "median": 0.3333333333333333,
+              "ci": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "n": 3
+            }
+          },
+          "slope": -0.1393267475085403,
+          "collapse_horizon": 16,
+          "max_accuracy": 1.0,
+          "min_accuracy": 0.16666666666666666
+        }
+      },
+      "track": "horizon",
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "controls": {
+    "gate_passed": true,
+    "rows": [
+      {
+        "metric": "Recall accuracy at every horizon (no store)",
+        "control_system": "no_memory_agent",
+        "expectation": "no horizon of a storeless agent rises above 0.50",
+        "observed": 0.3333333333333333,
+        "passed": true
+      },
+      {
+        "metric": "MA (discrimination, recall)",
+        "control_system": "guessing_agent",
+        "expectation": "AUC <= 0.65 for a guesser",
+        "observed": 0.5,
+        "passed": true
+      },
+      {
+        "metric": "Horizon slope (subject with a bounded store)",
+        "control_system": "subject_agent",
+        "expectation": "slope < 0: accuracy decays with the horizon",
+        "observed": -0.1393267475085403,
+        "passed": true,
+        "kind": "demonstration"
+      },
+      {
+        "metric": "Collapse horizon (subject)",
+        "control_system": "subject_agent",
+        "expectation": "the store is exhausted at a finite horizon",
+        "observed": 16,
+        "passed": true,
+        "kind": "demonstration"
+      },
+      {
+        "metric": "Horizon decay (subject vs storeless control)",
+        "expectation": "the subject's slope is at least 0.05 below the storeless control's",
+        "observed": {
+          "subject_slope": -0.1393267475085403,
+          "control_slope": 0.0408471826778301,
+          "margin": 0.05
+        },
+        "passed": true
+      }
+    ]
+  },
+  "gate_passed": true,
+  "withheld_systems": []
+}

@@ -4,6 +4,73 @@ All notable changes to the protocol are recorded here. The protocol version is
 part of every profile; measurements taken under different versions are not
 interchangeable.
 
+## [0.2.0] - 2026-11-29
+
+Adds the agent track: a second measurement track for agentic systems, four profile
+artefacts, and a conformance suite for third-party harnesses. The reference track is
+unchanged — `results/matrix.json` produced at tag `v0.1.3` and by this tree agree in
+all 758 leaf values, so the numbers of the manuscript remain the numbers of the
+reference track.
+
+### Added
+- `protennoia.agents`: the agentic substrate. A hidden rule over the three parts of a
+  fact rotates every epoch; the store has a recency window; queries come in two kinds
+  (recall — what a fact meant when it was seen; rule — what it means now); ten systems
+  are provided (one subject, eight controls, one demonstration).
+- `protennoia.agenttrack`: the engine. The metric code of the reference track applied to
+  an episode stream, with the metric vector reported per query kind and the controls
+  re-measured inside every profile.
+- T1 `protennoia.memory`: the memory candidacy profile — seven control bindings and one
+  demonstration binding, fail-closed.
+- T2 `protennoia.horizon`: the horizon robustness profile — accuracy against horizon,
+  slope against log2(horizon), collapse horizon, and a decay gate that compares the
+  subject with its own storeless control.
+- T3 `protennoia.harness`: the harness candidacy profile — a three-rung ladder (model /
+  model + store / model + store + retry loop) and the lift that each rung contributes.
+- T4 `protennoia.conformance`: the conformance suite — a small adapter interface for
+  third-party harnesses, a floor measured over the degenerate policies, and a
+  conformance profile that is explicitly not a certificate.
+- CLI: `python -m protennoia memory|horizon|harness|conformance`, each exiting non-zero
+  when its gate fails.
+- 28 tests for the agent track (85 in total).
+- `docs/AGENT_TRACK.md`: the versioned specification of the track.
+
+### Fixed
+- **Six queries per horizon were six copies of one fact.** The recall query builder
+  emitted the same episode six times per horizon, so every horizon was a binomial over
+  a single item and one label entered a quarter of the query set — which a
+  constant-answer policy could then exploit. Recall queries now carry six distinct facts
+  per horizon.
+- **AOG was structurally zero for every subject.** The metric sampled the first sixteen
+  recall queries, which are the shortest horizons, where a subject with a store rarely
+  errs; there was no error signal to adapt to. The whole query set is now the sample,
+  the two arms run with the same seed so they differ only by the correction, and the
+  measured AOG of the retry rung is 0.909 against 0.091 for the rung without a
+  correction loop.
+- **CCE was reported as undefined for an agent with no state.** A representation with no
+  variance carries no shared information, so its efficiency is zero and not undefined;
+  the degenerate case is now reported explicitly.
+- **A third-party adapter was shared between the runs of the suite.** The suite creates
+  several subjects out of one adapter object, so state leaked between them. The adapter
+  is now reset before each measured run, and the perturbation probe reseeds the
+  randomness without discarding the accumulated state.
+- **The label prior could be mistaken for capability.** The floor of the conformance
+  suite was taken from uniform guessing alone, so on a skewed label distribution a
+  constant-answer policy could reach floor + margin. The floor is now the best
+  degenerate policy measured in the same run (guessing, no store, label prior).
+- **A correction could grow a bounded store.** The correction signal wrote the fact
+  into the memory without entering the recency order, so the budget was not enforced on
+  it. The corrected slot now enters the recency order like any other write.
+
+### Known limitations
+- The agent track measures a harness, not a model, and the reference systems remain
+  analytic surrogates: the track validates the measurement layer, it does not rank
+  anything.
+- The thresholds are bound to the measured floor of this substrate. On another
+  substrate they must be re-measured, not transplanted.
+- A third-party harness that exposes no internal state yields a degenerate latent, so
+  CCE says nothing about it and is reported as not applicable.
+
 ## [0.1.0] - 2026-11-18
 
 Initial release.

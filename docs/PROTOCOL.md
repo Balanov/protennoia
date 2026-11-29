@@ -210,3 +210,15 @@ Model; Niazi (2026) for the Machine Perturbational Complexity & Agency Battery; 
 (2013), Casarotto et al. (2016) and Sarasso et al. (2015) for the clinical PCI; Tononi et al.
 (2023) for integrated information theory; Seth (2022) and Klatzmann & Doerig (2026) for the
 Type-A / Type-B naturalism distinction.
+
+## 8a. The agent track
+
+This specification describes the reference track: a measurement protocol for a
+**model** on a static item stream. v0.2.0 adds a second track for **agentic systems**
+— a model plus a harness with a store, a budget and a correction loop — measured on a
+stream of episodes with the same metric code and the same three design commitments.
+
+The agent track is specified separately, in `docs/AGENT_TRACK.md`: the substrate, the
+four profiles (memory, horizon, harness, conformance), every control binding with its
+measured value, and the adapter interface a third-party harness implements. The
+reference track specified above is unchanged by that release.

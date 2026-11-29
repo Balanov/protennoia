@@ -17,7 +17,7 @@ from . import metrics as M
 from .systems import (N_LABELS, build_system, make_instances, system_names)
 
 PROTOCOL_VERSION = "0.1"
-IMPLEMENTATION_VERSION = "0.1.3"
+IMPLEMENTATION_VERSION = "0.2.0"
 
 # Systems designated as controls. The gate is evaluated over these alone.
 CONTROL_SYSTEMS = [
@@ -485,6 +485,19 @@ def main(argv=None) -> int:
     p_self = sub.add_parser("selftest", help="run the control gate and print it")
     p_self.add_argument("--out", default=None)
 
+    for name, helptext in (("memory", "agent memory track (T1)"),
+                           ("horizon", "agent horizon track (T2)"),
+                           ("harness", "agent harness track (T3)")):
+        p = sub.add_parser(name, help=helptext)
+        p.add_argument("--out", default=None)
+        p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+        p.add_argument("--task-seed", type=int, default=0)
+        p.add_argument("--reps", type=int, default=1)
+
+    p_conf = sub.add_parser("conformance", help="run the conformance suite (T4)")
+    p_conf.add_argument("--out", default=None)
+    p_conf.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
+
     a = ap.parse_args(argv)
 
     if a.cmd == "run":
@@ -546,6 +559,35 @@ def main(argv=None) -> int:
             with open(a.out, "w", encoding="utf-8") as fh:
                 json.dump(res, fh, indent=2, ensure_ascii=False, default=float)
         return 0 if res["gate_passed"] else 2
+
+    if a.cmd in ("memory", "horizon", "harness"):
+        from . import memory as M_TRACK
+        from . import horizon as H_TRACK
+        from . import harness as N_TRACK
+        runner = {"memory": M_TRACK.run_memory_matrix,
+                  "horizon": H_TRACK.run_horizon_matrix,
+                  "harness": N_TRACK.run_harness_matrix}[a.cmd]
+        res = runner(seeds=tuple(a.seeds), task_seed=a.task_seed, reps=a.reps)
+        text = json.dumps(res, indent=2, ensure_ascii=False, default=float)
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print(f"wrote {os.path.abspath(a.out)}  gate_passed={res['gate_passed']}")
+        else:
+            print(text)
+        return 0 if res["gate_passed"] else 2
+
+    if a.cmd == "conformance":
+        from .conformance import run_conformance_reference
+        res = run_conformance_reference(seeds=tuple(a.seeds))
+        text = json.dumps(res, indent=2, ensure_ascii=False, default=float)
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print(f"wrote {os.path.abspath(a.out)}  verdict={res['verdict']}")
+        else:
+            print(text)
+        return 0 if res["verdict"] == "conforms" else 2
 
     return 1
 
