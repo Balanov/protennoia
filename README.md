@@ -267,3 +267,5 @@ archived yet; cite the versioned release tag until a deposit identifier exists.
 `docs/PROTOCOL.md` in this repository is the versioned, citable specification of the protocol.
 The full specification, including the human reference values and the statistical procedure, is
 in `docs/PROTOCOL.md` §3–§5.
+
+- [balanov.pro](https://balanov.pro/protennoia/) - the wider ecosystem: practical pages on AI agents, contracts and verification (in Russian).
