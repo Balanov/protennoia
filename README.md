@@ -4,6 +4,10 @@
 Seven metrics, mandatory negative controls, a fail-closed evaluation gate, a reproducible
 reference implementation, and raw machine-readable output.
 
+[![AUC 0.9423. No memory store.](docs/readme/field-note.svg)](https://github.com/Balanov/protennoia/blob/8a68ef3f184734bdbafd4ae5830f5c94963bfa4c/results/agent_conformance.json)
+
+**[Inspect the T4 report](https://github.com/Balanov/protennoia/blob/8a68ef3f184734bdbafd4ae5830f5c94963bfa4c/results/agent_conformance.json)** · A synthetic demonstration produced a discrimination AUC of 0.9423 without a memory store. Discrimination is not recall accuracy.
+
 Two tracks share one metric code: the **reference track** (v0.1) measures a *model* on a
 static item stream; the **agent track** (v0.2) measures an *agentic system* — a model plus
 a harness — on an episode stream. The reference track is unchanged in v0.2.0: its numbers
