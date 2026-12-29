@@ -4,9 +4,20 @@
 Seven metrics, mandatory negative controls, a fail-closed evaluation gate, a reproducible
 reference implementation, and raw machine-readable output.
 
-[![AUC 0.9423. No memory store.](docs/readme/field-note.svg)](https://github.com/Balanov/protennoia/blob/8a68ef3f184734bdbafd4ae5830f5c94963bfa4c/results/agent_conformance.json)
+<a href="https://raw.githubusercontent.com/Balanov/protennoia/main/docs/readme/field-note.svg?inline=1"><img width="100%" src="https://raw.githubusercontent.com/Balanov/protennoia/main/docs/readme/field-note.svg?inline=1" alt="AUC 0.9423. No memory store."></a>
 
-**[Inspect the T4 report](https://github.com/Balanov/protennoia/blob/8a68ef3f184734bdbafd4ae5830f5c94963bfa4c/results/agent_conformance.json)** · A synthetic demonstration produced a discrimination AUC of 0.9423 without a memory store. Discrimination is not recall accuracy.
+<details>
+<summary><strong>What does 0.9423 mean? Separate AUC from recall</strong></summary>
+
+- The no-store demonstration scored **0.9423 AUC** on discrimination. This is not recall accuracy.
+- In a separate control, shuffled memory labels gave **0.0833 recall** against a ceiling of **0.25**.
+- All seven negative checks met their limits in the saved T4 report (seeds 0 and 1).
+
+This is a synthetic measurement, not a ranking of models or a certificate of consciousness.
+
+**[Inspect the T4 report](https://github.com/Balanov/protennoia/blob/8a68ef3f184734bdbafd4ae5830f5c94963bfa4c/results/agent_conformance.json)**
+
+</details>
 
 Two tracks share one metric code: the **reference track** (v0.1) measures a *model* on a
 static item stream; the **agent track** (v0.2) measures an *agentic system* — a model plus
